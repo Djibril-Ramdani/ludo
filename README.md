@@ -82,23 +82,52 @@ Au premier lancement, Ludo crée le dossier **`Jeux`** dans ton dossier perso (F
 
 ```
 Jeux/
-├── GameCube/    .iso .rvz .gcm .ciso .gcz .wia
-├── Wii/         .iso .wbfs .rvz .wad
-├── PS2/         .iso .chd .cso
-├── PSP/         .iso .cso .pbp .chd
-├── DS/          .nds .zip
-├── Game Boy/    .gb .gbc .zip
+├── GameCube/
+├── Wii/
+├── PS2/
+├── PSP/
+├── DS/
+├── Game Boy/
 ├── BIOS/        ← le BIOS PS2
 └── Musiques/    ← facultatif : ta musique de fond par jeu
 ```
 
-Glisse un jeu dans le dossier de sa console : il apparaît dans Ludo en quelques secondes, avec sa jaquette.
+Glisse un jeu dans le dossier de sa console : il apparaît dans Ludo en quelques secondes, avec sa jaquette. Les sous-dossiers sont acceptés (par exemple `PS2/RPG/Final Fantasy X.iso`).
 
-**Bon à savoir :**
-- **Archives `.zip`, `.rar` ou `.7z` :** extrais-les d'abord (double-clic). Seules la DS et la Game Boy acceptent le `.zip` tel quel.
+### 📦 Quel fichier pour quelle console ?
+
+| Console | ✅ Fichiers acceptés | 🗜️ Dézipper ? | ⚠️ À savoir |
+| --- | --- | --- | --- |
+| **GameCube** | `.rvz` ⭐ `.iso` `.gcm` `.ciso` `.gcz` `.wia` | **Oui**, toujours | Un jeu sur 2 disques = 2 fichiers, chacun apparaît dans Ludo. |
+| **Wii** | `.rvz` ⭐ `.wbfs` `.iso` `.wia` `.gcz` `.ciso` · `.wad` (WiiWare) | **Oui**, toujours | Un `.wbfs` coupé en plusieurs morceaux (`.wbf1`, `.wbf2`…) : garde tous les morceaux ensemble dans le même dossier. |
+| **PS2** | `.iso` ⭐ `.chd` `.cso` `.zso` `.gz` · `.bin` + `.cue` | **Oui**, toujours | Pour un `.bin` + `.cue`, garde **les deux** fichiers côte à côte : Ludo affiche le `.cue`. |
+| **PSP** | `.iso` ⭐ `.cso` `.chd` · `.pbp` (jeux PSN) | **Oui**, toujours | Un `.pbp` est souvent dans un dossier `EBOOT` : mets tout le dossier dans `PSP/`. |
+| **DS** | `.nds` ⭐ · `.zip` | **Pas besoin** | Le `.zip` doit contenir **un seul** `.nds`. Un `.7z` ou `.rar` doit être extrait. |
+| **Game Boy / Color** | `.gb` `.gbc` ⭐ · `.zip` | **Pas besoin** | Pareil : un seul jeu par `.zip`. Les jeux **Game Boy Advance** (`.gba`) ne sont pas pris en charge. |
+
+⭐ = le format conseillé.
+
+### 🗜️ Les archives (.zip, .7z, .rar)
+
+Les jeux téléchargés arrivent souvent compressés. Seules la **DS** et la **Game Boy** lisent un `.zip` directement. Pour tout le reste, il faut **extraire** l'archive et ne garder que le fichier du jeu :
+
+- **`.zip`** : double-clic, macOS l'extrait tout seul.
+- **`.7z` et `.rar`** : macOS ne sait pas les ouvrir. Installe **The Unarchiver** (gratuit, sur l'App Store, ou dans le Terminal : `brew install --cask the-unarchiver`), puis double-clic sur l'archive.
+- **Archive en plusieurs parties** (`.part1.rar`, `.part2.rar`… ou `.7z.001`, `.7z.002`…) : mets toutes les parties dans le même dossier et ouvre **uniquement la première**.
+
+Une fois extrait, supprime l'archive pour gagner de la place.
+
+### ❌ Les fichiers à ignorer
+
+Ces fichiers accompagnent parfois un jeu mais ne servent à rien dans Ludo : `.txt`, `.nfo`, `.sfv`, `.md5`, `.url`, `.jpg`. Tu peux les supprimer. Ludo les ignore de toute façon.
+
+### Bon à savoir
+
 - **Noms de fichiers :** Ludo cherche la jaquette d'après le nom du fichier. `Mario Kart Double Dash (Europe).rvz` marche mieux que `mkdd_final2.rvz`. Pour la GameCube et la Wii, la jaquette est trouvée d'après le disque lui-même, quel que soit le nom.
-- **Gagner de la place :** pour la GameCube et la Wii, convertis tes `.iso` en `.rvz` dans Dolphin (clic droit sur le jeu → Convertir le fichier → RVZ). Ça divise leur taille par 2 ou 3, sans perte.
-- **Un jeu n'apparaît pas :** Réglages de Ludo → **Actualiser**.
+- **Gagner de la place :**
+  - GameCube et Wii : convertis tes `.iso` en `.rvz` dans Dolphin (clic droit sur le jeu → Convertir le fichier → RVZ). Ça divise leur taille par 2 ou 3, sans perte.
+  - PS2 et PSP : les `.chd` et `.cso` sont des `.iso` compressés, déjà prêts à l'emploi.
+- **Un jeu n'apparaît pas :** vérifie son extension dans le tableau, puis Réglages de Ludo → **Actualiser**.
 
 ---
 
@@ -226,7 +255,8 @@ Ta manette imite une **Wiimote avec Nunchuk** :
 | « Ludo ne peut pas être ouvert » | Clic droit sur Ludo → **Ouvrir**, ou Réglages Système → Confidentialité et sécurité → **Ouvrir quand même**. |
 | « Node.js est introuvable » | Dans le Terminal : `brew install node` |
 | La manette ne marche pas dans le jeu | Quitte le jeu, vérifie dans Ludo → Réglages que la manette est détectée (une seule connectée), puis relance le jeu. |
-| Un jeu n'apparaît pas | Vérifie qu'il est dans le bon dossier, avec un format de la [section 3](#3-mettre-tes-jeux), puis Réglages → **Actualiser**. |
+| Un jeu n'apparaît pas | Vérifie qu'il est dans le bon dossier, avec un format du [tableau des fichiers](#-quel-fichier-pour-quelle-console-), puis Réglages → **Actualiser**. |
+| Le jeu est encore en `.zip`, `.7z` ou `.rar` | Extrais-le ([les archives](#️-les-archives-zip-7z-rar)). Seules la DS et la Game Boy lisent le `.zip`. |
 | Pas de jaquette | Renomme le fichier avec le titre exact du jeu. |
 | La PS2 refuse de lancer un jeu | Il manque le BIOS dans `Jeux/BIOS` ([section 4](#4-le-bios-ps2)). |
 | Le jeu est en anglais | PS2 : règle le BIOS ([section 5](#5-tout-en-français)). Autres consoles : ta version du jeu ne contient sûrement pas le français. |
