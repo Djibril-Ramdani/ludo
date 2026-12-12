@@ -1,0 +1,8 @@
+{
+  "name": "ludo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ludothèque et lanceur de jeux rétro pour macOS",
+  "scripts": { "start": "node server.js", "app": "zsh native/build-app.sh" }
+}
